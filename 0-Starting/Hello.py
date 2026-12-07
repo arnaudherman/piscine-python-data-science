@@ -1,9 +1,9 @@
 ft_list = ["Hello"]
 ft_tuple = ("Hello", "toto!")
 ft_set = {"Hello", "Hello", "tutu!"}
-ft_dict = {"Hello": "titi!"}
+ft_dict = {"Hello" : "titi!"}
 
-# your code here
+#your code here
 
 ft_list.append("World!")
 
