@@ -11,7 +11,7 @@ def main():
     try:
         assert len(sys.argv) == 3, "the arguments are bad"
         text = sys.argv[1]
-        assert sys.argv[2].isdigit(), "the arguments are bad"
+        assert sys.argv[2].isdecimal(), "the arguments are bad"
         for char in text:
             assert char.isalnum() or char == " ", "the arguments are bad"
         n = int(sys.argv[2])
