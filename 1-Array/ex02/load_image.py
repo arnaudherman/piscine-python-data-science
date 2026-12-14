@@ -4,7 +4,7 @@ from PIL import Image  # PIL = pillow
 
 
 def ft_load(path: str) -> numpy.ndarray:
-    """Load image JPG/JPEG affiche la shape et renvoie pixels."""
+    """Load jpg jpeg print shape renvoie pixels"""
     try:
         if not isinstance(path, str):
             raise TypeError("path must be a str")
@@ -13,19 +13,19 @@ def ft_load(path: str) -> numpy.ndarray:
         if not os.path.isfile(path):
             raise FileNotFoundError(f"{path} not found")
 
-        with Image.open(path) as img:  # ferme tout seul comme fclose
-            # img = objet pillow pas un tableau, juste format mode size
-            rgb = img.convert("RGB")  # charge les pixels, 3 canaux R G B
-        arr = numpy.array(rgb)  # tableau de tableau de tableau
+        with Image.open(path) as img:  # auto fclose
+            # img = objet pillow format mode size
+            rgb = img.convert("RGB")  # load pixels R G B
+        arr = numpy.array(rgb)  # tab de tab de tab
         print(f"The shape of image is: {arr.shape}")  # (hauteur, largeur, 3)
-        return arr  # return pas print pour zoom rotate etc
+        return arr  # return pour zoom rotate
     except (TypeError, ValueError, OSError) as e:  # OSError = faux jpg aussi
         print("Error:", e)
         return None
 
 
 def main():
-    """Tests perso, cas valide puis cas d'erreur."""
+    """Tests perso valide puis erreurs"""
     print("--- sujet ---")
     print(ft_load("landscape.jpg"))
 
